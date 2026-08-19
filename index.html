@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pilotage CLERYMMO</title>
+<meta name="description" content="Pilotage des emails, tâches et actions prioritaires CLERYMMO">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#f5f6f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pilotage">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div class="top">
+  <h1>Pilotage CLERYMMO</h1>
+  <div style="display:flex;gap:6px">
+    <button class="btn" id="reloadBtn" title="Recharger">↻</button>
+    <button class="btn" id="logoutBtn" title="Se déconnecter">⏻</button>
+  </div>
+</div>
+<div class="sub" id="sub">Chargement…</div>
+
+<div id="msg" class="msg err hide"></div>
+
+<!-- écran de connexion -->
+<section id="gate">
+  <h2 id="gateTitle">Connexion requise</h2>
+  <p id="gateText">Connecte-toi avec le compte Microsoft <strong>info@clerymmo.com</strong>.
+     Tes emails ne sont ni copiés ni stockés : ils sont lus directement depuis Outlook, dans ce navigateur.</p>
+  <button class="btn primary lg" id="loginBtn">Se connecter avec Microsoft</button>
+</section>
+
+<!-- dashboard -->
+<section id="app">
+  <div class="kpis">
+    <div class="kpi hi"><div class="n" id="k1">–</div><div class="l">Priorité haute</div></div>
+    <div class="kpi mid"><div class="n" id="k2">–</div><div class="l">Priorité moyenne</div></div>
+    <div class="kpi"><div class="n" id="k3">–</div><div class="l">À traiter</div></div>
+    <div class="kpi ok"><div class="n" id="k4">–</div><div class="l">Traité</div></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="mail">📥 Emails</div>
+    <div class="tab" data-tab="task">✅ Mes tâches</div>
+  </div>
+
+  <div id="pane-mail">
+    <div class="bar">
+      <select id="fPrio">
+        <option value="">Toutes priorités</option>
+        <option value="1">🔴 Haute</option>
+        <option value="2">🟠 Moyenne</option>
+        <option value="3">🔵 Basse</option>
+      </select>
+      <select id="fCat"><option value="">Toutes catégories</option></select>
+      <select id="fStat">
+        <option value="open">À traiter</option>
+        <option value="">Tout</option>
+        <option value="doing">En cours</option>
+        <option value="done">Traité</option>
+      </select>
+      <input type="text" id="fQ" placeholder="Rechercher…">
+      <button class="btn" id="reset">Réinit.</button>
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <div id="pane-task" class="hide">
+    <div class="addbox">
+      <input type="text" id="tTitle" placeholder="Nouvelle tâche…">
+      <select id="tPrio">
+        <option value="1">🔴 Haute</option>
+        <option value="2" selected>🟠 Moyenne</option>
+        <option value="3">🔵 Basse</option>
+      </select>
+      <input type="date" id="tDate">
+      <button class="btn primary" id="tAdd">Ajouter</button>
+    </div>
+    <div id="tasks"></div>
+  </div>
+</section>
+
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
