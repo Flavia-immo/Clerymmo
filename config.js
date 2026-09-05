@@ -1,23 +1,23 @@
 /* ============================================================
    CONFIGURATION — à remplir une seule fois
    ============================================================
-   1. CLIENT_ID  : "Application (client) ID" de l'app créée dans
-                   Microsoft Entra (voir README.md, étape 1)
-   2. TENANT_ID  : "Directory (tenant) ID" de la même page
-   Rien d'autre à modifier.
-   Ces deux valeurs ne sont PAS des secrets : dans une app de type
-   SPA elles sont publiques par conception (la sécurité repose sur
-   le PKCE + la liste blanche des URL de redirection).
+   1. CLIENT_ID  : « ID d'application (client) » de l'app créée
+                   dans Microsoft Entra (README, étape 2)
+   2. TENANT_ID  : « ID d'annuaire (locataire) », même page
+   3. AI_ENDPOINT : à laisser vide pour l'instant. C'est l'adresse
+                   du futur relais qui gardera la clé Anthropic côté
+                   serveur et activera résumés et brouillons.
+   CLIENT_ID et TENANT_ID ne sont pas des secrets : dans une app de
+   type SPA ils sont publics par conception, la sécurité repose sur
+   le PKCE et la liste blanche des URL de redirection.
    ============================================================ */
 
 window.CFG = {
   CLIENT_ID: "REMPLACER_PAR_VOTRE_CLIENT_ID",
-  TENANT_ID: "REMPLACER_PAR_VOTRE_TENANT_ID",
+  TENANT_ID: "1b451fa2-611d-4a41-9c2a-a5a434017fdf",
 
-  // Nombre d'emails analysés à chaque chargement (50 ou 100 conseillé)
+  AI_ENDPOINT: "",
+
   MAIL_COUNT: 100,
-
-  // Fichier de synchronisation créé dans ton OneDrive
-  // (dossier applicatif isolé : Applications/Pilotage CLERYMMO)
   SYNC_FILE: "pilotage-clerymmo.json"
 };

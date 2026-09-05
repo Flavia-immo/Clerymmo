@@ -1,175 +1,118 @@
-# Pilotage CLERYMMO
+# Pilotage CLERYMMO — version web
 
-Dashboard de pilotage des emails, tâches et actions prioritaires pour **info@clerymmo.com**.
-Site statique hébergeable sur GitHub Pages, accessible depuis Mac et iPhone.
+Version autonome du tableau de bord, hébergée sur GitHub Pages et accessible depuis
+le Mac et l'iPhone. Adresse : **https://flavia-immo.github.io/Clerymmo/**
 
-- Lit les 100 derniers emails de la boîte de réception Outlook, en direct
-- Priorité automatique (haute / moyenne / basse) **modifiable à la main**
-- Classement par catégorie métier : leads, dossiers & contrats, admin, visites, RH, newsletters
-- Statuts : à traiter / en cours / traité
-- Liste de tâches personnelles avec priorité et échéance
-- **Synchronisation Mac ↔ iPhone** via un fichier dans ton OneDrive
-- Installable sur l'écran d'accueil de l'iPhone (PWA)
+## Ce que contient cette version
 
----
+Tout ce que tu as dans Cowork, sauf la rédaction automatique :
 
-## Où sont les données ?
+- **Tableau de bord** : derniers emails triés par priorité, notes rapides, suivi client
+  après visite avec relances à J+1 et J+2, compteurs leads et dossiers
+- **Leads** vente et location, parcours RDV estimation → Estimation → Mandat
+- **Ventes et locations en cours**, avec les étapes cochables et l'agent responsable
+- **Tous les emails**, avec lecture du message complet et compteurs par catégorie
+- **Synchronisation Mac ↔ iPhone** par un fichier dans ton OneDrive
 
-Aucun email n'est copié, exporté ni stocké sur GitHub. Le site est du code pur : il se
-connecte à Outlook depuis ton navigateur avec ton propre compte, et affiche le résultat.
-
-Seuls tes **réglages** (priorités ajustées, statuts, tâches) sont enregistrés — dans un
-fichier `pilotage-clerymmo.json` placé dans un dossier applicatif isolé de ton OneDrive.
-C'est ce fichier qui permet à ton Mac et ton iPhone d'être d'accord.
-
-Le dépôt GitHub peut donc être public sans risque. En privé, c'est bien aussi.
+**Pas encore disponible :** les résumés d'une ligne et les brouillons de réponse.
+Ils nécessitent un relais qui garde la clé côté serveur, prévu dans un second temps
+(voir la dernière section). En attendant, ces deux fonctions restent dans Cowork sur
+le Mac. Le champ `AI_ENDPOINT` de `config.js` est déjà prêt à les recevoir.
 
 ---
 
-## Installation — 3 étapes, environ 15 minutes
+## Où sont les données
 
-### Étape 1 — Publier le site sur GitHub Pages
+Aucun email n'est copié sur GitHub. Le dépôt ne contient que du code : le site se
+connecte à Outlook depuis ton navigateur, avec ton compte, en **lecture seule**.
 
-1. Sur [github.com](https://github.com) → **New repository**
-   Nom : `clerymmo-pilotage` — puis **Create repository**.
-2. Envoie les fichiers de ce dossier à la racine du dépôt (glisser-déposer via
-   *Add file → Upload files* fonctionne très bien).
-3. Onglet **Settings → Pages** → *Build and deployment* → Source : **Deploy from a branch**,
-   Branch : `main` / `/ (root)` → **Save**.
-4. Après une minute, GitHub affiche ton adresse. Elle ressemble à :
+Seuls tes réglages, les priorités ajustées, statuts, notes, leads, dossiers et suivis,
+sont enregistrés dans un fichier `pilotage-clerymmo.json` placé dans un dossier
+applicatif isolé de ton OneDrive. C'est lui qui synchronise le Mac et l'iPhone.
+
+---
+
+## Installation
+
+### Étape 1 — Remplacer les fichiers sur GitHub
+
+Le dépôt contient l'ancienne version. Sur https://github.com/Flavia-immo/Clerymmo :
+**Add file → Upload files**, dépose les fichiers de ce dossier, puis **Commit changes**.
+GitHub écrase les fichiers de même nom.
+
+Supprime ensuite les deux fichiers devenus inutiles, `app.js` et `styles.css` : ouvre-les,
+puis menu **⋯ → Delete file**. Tout est désormais dans `index.html`.
+
+### Étape 2 — Enregistrer l'application chez Microsoft
+
+À faire une seule fois, sur [entra.microsoft.com](https://entra.microsoft.com), connectée
+avec info@clerymmo.com.
+
+1. **Applications → Inscriptions d'applications → Nouvelle inscription**
+2. Nom : `Pilotage CLERYMMO`.
+   Types de comptes : *Comptes dans cet annuaire d'organisation uniquement*.
+   URI de redirection : plateforme **Application monopage (SPA)**, valeur exacte :
 
    ```
-   https://TON-COMPTE.github.io/clerymmo-pilotage/
+   https://flavia-immo.github.io/Clerymmo/
    ```
 
-   **Note-la, l'étape 2 en a besoin.** Le `/` final est important.
-
-### Étape 2 — Autoriser l'application chez Microsoft
-
-C'est ce qui permet au site de lire ta boîte mail. Gratuit, et à faire une seule fois.
-
-1. Va sur [entra.microsoft.com](https://entra.microsoft.com) et connecte-toi avec
-   **info@clerymmo.com**.
-2. Menu **Applications → Inscriptions d'applications** (*App registrations*) →
-   **Nouvelle inscription**.
-3. Remplis :
-   - **Nom** : `Pilotage CLERYMMO`
-   - **Types de comptes pris en charge** : *Comptes dans cet annuaire d'organisation
-     uniquement* (mono-locataire)
-   - **URI de redirection** : choisis la plateforme **Application monopage (SPA)** et colle
-     l'adresse de l'étape 1, `/` final compris :
-     `https://TON-COMPTE.github.io/clerymmo-pilotage/`
-   - **Inscrire**
-4. Sur la page qui s'ouvre, copie les deux identifiants affichés :
-   - **ID d'application (client)**
-   - **ID d'annuaire (locataire)**
-5. Menu de gauche **Autorisations d'API** → **Ajouter une autorisation** →
-   **Microsoft Graph** → **Autorisations déléguées**, puis coche :
+   Le `/` final compte. Puis **Inscrire**.
+3. Copie l'**ID d'application (client)** affiché sur la page.
+4. **Autorisations d'API → Ajouter → Microsoft Graph → Autorisations déléguées**, coche :
    - `Mail.Read` — lire les emails
-   - `Files.ReadWrite.AppFolder` — le fichier de synchro dans OneDrive
+   - `Files.ReadWrite.AppFolder` — le fichier de synchronisation dans OneDrive
    - `User.Read` — ton nom et ton adresse
 
-   → **Ajouter les autorisations**, puis **Accorder le consentement administrateur**
-   (bouton en haut de la liste). La colonne *Statut* doit passer au vert.
+   Ces trois autorisations sont normalement consenties par toi-même, sans administrateur.
 
-> Ces autorisations sont en **lecture seule sur les emails** : le dashboard ne peut ni
-> envoyer, ni supprimer, ni modifier quoi que ce soit dans ta boîte.
+### Étape 3 — Renseigner l'identifiant
 
-### Étape 3 — Renseigner les deux identifiants
+Ouvre `config.js` sur GitHub, clique le crayon ✏️, remplace `REMPLACER_PAR_VOTRE_CLIENT_ID`
+par l'identifiant copié, puis **Commit changes**. `TENANT_ID` est déjà rempli.
 
-Ouvre `config.js` dans le dépôt (bouton crayon ✏️ sur GitHub), remplace les deux valeurs
-par celles copiées à l'étape 2, puis **Commit changes** :
+Une minute plus tard, ouvre l'adresse du site et clique **Se connecter avec Microsoft**.
 
-```js
-window.CFG = {
-  CLIENT_ID: "00000000-1111-2222-3333-444444444444",
-  TENANT_ID: "55555555-6666-7777-8888-999999999999",
-  ...
-};
-```
+### Étape 4 — L'icône sur l'iPhone
 
-Une minute plus tard, ouvre ton adresse GitHub Pages et clique **Se connecter avec
-Microsoft**. C'est prêt.
+Ouvre l'adresse dans **Safari** (l'ajout à l'écran d'accueil n'existe que là sur iOS) →
+bouton **Partager** ⬆️ → **Sur l'écran d'accueil**. L'app s'ouvre alors en plein écran.
 
 ---
 
-## Ajouter l'icône sur l'iPhone
+## Si ça bloque
 
-Ouvre l'adresse dans **Safari** (pas Chrome — l'ajout à l'écran d'accueil n'existe que
-dans Safari sur iOS) → bouton **Partager** ⬆️ → **Sur l'écran d'accueil**.
-
-L'app s'ouvre alors en plein écran, sans barre d'adresse, comme une application native.
-
----
-
-## Utilisation
-
-| Action | Comment |
+| Message | Cause |
 |---|---|
-| Changer une priorité | Menu déroulant sur la ligne de l'email. Le badge « priorité ajustée » apparaît, et ton choix remplace définitivement l'automatique. |
-| Marquer une action | **En cours** pour ce que tu as commencé, **Traiter** quand c'est réglé. |
-| Ouvrir l'email | Clique sur l'objet : il s'ouvre dans Outlook. |
-| Ajouter une tâche | Onglet **Mes tâches**, avec priorité et date d'échéance. Les retards se colorent en rouge. |
-| Rafraîchir | Bouton ↻ en haut à droite. |
-
-La synchro se fait automatiquement quelques secondes après chaque modification, et à
-chaque fois que tu reviens sur l'onglet. En cas de modification simultanée sur deux
-appareils, c'est la plus récente qui gagne, ligne par ligne.
+| « Approbation administrateur requise » | Le consentement utilisateur est désactivé sur le tenant. Il faut alors passer par un administrateur général, même demande que pour le connecteur Claude. |
+| Impossible de créer l'inscription d'application | Le réglage « Les utilisateurs peuvent inscrire des applications » est sur Non dans le tenant. À faire activer, ou à faire faire par l'administrateur. |
+| `AADSTS50011` URL de redirection | L'adresse dans Entra doit être identique à celle du navigateur, `/` final compris. |
+| « Configuration requise » | `config.js` contient encore la valeur à remplacer. |
+| « sync indisponible » | OneDrive n'est pas activé, ou `Files.ReadWrite.AppFolder` manque. Le site reste utilisable, mais chaque appareil garde ses réglages. |
+| Page blanche après mise à jour | Cache du service worker. Recharge de force (Cmd+Maj+R). Sur iPhone : supprimer l'icône et la réajouter. |
 
 ---
 
-## Comment la priorité est calculée
+## Plus tard : le relais pour les résumés et brouillons
 
-Le score combine plusieurs signaux, puis bascule en haute (≥5), moyenne (2–4) ou basse.
+Le principe : une petite fonction hébergée gratuitement, par exemple un Cloudflare Worker,
+qui détient la clé Anthropic et sert d'intermédiaire. Le site lui envoie le texte à
+résumer, elle interroge l'API et renvoie la réponse. La clé n'apparaît jamais dans le
+navigateur ni dans le dépôt.
 
-**Font monter :** mots-clés sensibles (compromis, notaire, acte, signature, mise en
-demeure, échéance, relance, impayé, litige, sinistre, urgent…), indicateur d'importance
-Outlook, email non lu, catégorie *Dossiers & Contrats*, ancienneté (un message qui traîne
-depuis plus de 3 jours remonte).
+Il attend une requête `POST` en JSON `{prompt, data}` et répond `{text}`. Une fois en
+place, il suffira de coller son adresse dans `AI_ENDPOINT` de `config.js` pour que les
+résumés et les brouillons s'activent, sans autre modification.
 
-**Font descendre :** expéditeur robot (`noreply`, `notification@`, newsletters), accusés
-de réception automatiques, candidatures spontanées.
-
-**Deux garde-fous :** un message écrit par une personne réelle ou un lead entrant
-(Immoweb, Whise, formulaire du site) ne tombe jamais en priorité basse — même sans
-mot-clé. À l'inverse, une newsletter ne peut jamais atteindre la priorité haute.
-
-Pour ajuster ces règles, tout est dans `app.js`, sections `KW_HI`, `KW_MID`,
-`categorize()` et `autoPriority()` — les commentaires indiquent quoi toucher.
-
----
-
-## Tester en local avant de publier
-
-```bash
-cd clerymmo-pilotage
-python3 -m http.server 8080
-```
-
-Puis ouvre `http://localhost:8080/`. Pense à ajouter `http://localhost:8080/` comme
-seconde URI de redirection SPA dans Entra (étape 2), sinon la connexion sera refusée.
-
----
-
-## En cas de souci
-
-| Message | Cause probable |
-|---|---|
-| `AADSTS50011` : URL de redirection ne correspond pas | L'adresse dans Entra doit être **identique** à celle du navigateur, `/` final compris. |
-| `AADSTS65001` : consentement requis | Le consentement administrateur de l'étape 2.5 n'a pas été accordé. |
-| « Configuration requise » | `config.js` contient encore les valeurs à remplacer. |
-| « sync indisponible (OneDrive) » | OneDrive n'est pas activé sur le compte, ou `Files.ReadWrite.AppFolder` manque. Le dashboard reste utilisable, mais chaque appareil garde ses réglages. |
-| Page blanche après mise à jour | Le cache du service worker. Recharge de force (Cmd+Maj+R), ou sur iPhone : supprimer l'icône et la réajouter. |
+À prévoir : un compte Cloudflare gratuit et une clé API Anthropic, facturée à l'usage.
 
 ---
 
 ## Structure
 
 ```
-index.html            interface
-app.js                authentification, Graph, classification, rendu
-styles.css            mise en forme (responsive Mac / iPhone)
-config.js             ← les deux seuls identifiants à renseigner
+index.html            toute l'application (interface, logique, styles)
+config.js             ← les identifiants à renseigner
 manifest.webmanifest  déclaration PWA
 sw.js                 cache hors-ligne de la coquille
 icon-*.png            icônes d'écran d'accueil
