@@ -13,7 +13,7 @@
    ============================================================ */
 
 window.CFG = {
-  CLIENT_ID: "REMPLACER_PAR_VOTRE_CLIENT_ID",
+  CLIENT_ID: "980c8f22-0538-4dda-bda6-95a1c6d7007a",
   TENANT_ID: "1b451fa2-611d-4a41-9c2a-a5a434017fdf",
 
   AI_ENDPOINT: "",
